@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import AlHadisData from "../../../public/AlHadisData.json";
 import { NavLink } from "react-router";
-import BuyNow from "../BuyNow/BuyNow";
 import Swal from "sweetalert2";
 
 const AlHadis = () => {
