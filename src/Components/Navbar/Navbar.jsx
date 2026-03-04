@@ -51,7 +51,7 @@ const Navbar = () => {
             {links}
           </ul>
         </div>
-        <NavLink className="btn btn-ghost" to="/">
+        <NavLink className="btn btn-wide" to="/">
           📚PANDU-LIPI/পাণ্ডু লিপি
         </NavLink>
       </div>

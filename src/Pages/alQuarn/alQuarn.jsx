@@ -2,7 +2,7 @@ import React from 'react';
 
 const alQuarn = () => {
     return (
-        <div>
+        <div className='bg-white text-black'>
             
         </div>
     );

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import Lottie from "lottie-react";
-import RegisterAnimation from "../../../public/Lotties/Register.json"; // আপনার নিজস্ব JSON দিতে পারেন
+import RegisterAnimation from "../../../public/Lotties/LoginAnimation.json"; // আপনার নিজস্ব JSON দিতে পারেন
 
 const Register = () => {
   const [error, setError] = useState("");

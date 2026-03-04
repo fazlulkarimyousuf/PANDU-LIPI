@@ -1,34 +1,20 @@
-// // Import the functions you need from the SDKs you need
-// import { initializeApp } from "firebase/app";
-// // TODO: Add SDKs for Firebase products that you want to use
-// // https://firebase.google.com/docs/web/setup#available-libraries
-
-// // Your web app's Firebase configuration
-
-// // DANGER ZONE
-// const firebaseConfig = {
-//   apiKey: "AIzaSyBcFfMt2OYflx861ypWtCi_ZLrCqawPU6A",
-//   authDomain: "pandu-lipi.firebaseapp.com",
-//   projectId: "pandu-lipi",
-//   storageBucket: "pandu-lipi.firebasestorage.app",
-//   messagingSenderId: "747107109975",
-//   appId: "1:747107109975:web:c8f77c197a491feaa8a712"
-// };
-
-// // Initialize Firebase
-// export const app = initializeApp(firebaseConfig);
-// src/firebase/firebase.config.js
+// Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
+import { getAuth } from "firebase/auth";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
 
+// Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyBcFfMt2OYflx861ypWtCi_ZLrCqawPU6A",
-  authDomain: "pandu-lipi.firebaseapp.com",
-  projectId: "pandu-lipi",
-  storageBucket: "pandu-lipi.appspot.com",  // এখানে সাবধান!
-  messagingSenderId: "747107109975",
-  appId: "1:747107109975:web:c8f77c197a491feaa8a712",
+  apiKey: "AIzaSyCrFJQB2HONfdfE-WonAmR07Y2-yssjsXo",
+  authDomain: "pandu-lipi-login.firebaseapp.com",
+  projectId: "pandu-lipi-login",
+  storageBucket: "pandu-lipi-login.firebasestorage.app",
+  messagingSenderId: "869898348876",
+  appId: "1:869898348876:web:84be4afd85d236fda807e9",
 };
 
+// Initialize Firebase
 const app = initializeApp(firebaseConfig);
-
-export default app;
+// Initialize Firebase Authentication and get a reference to the service
+export const auth = getAuth(app);

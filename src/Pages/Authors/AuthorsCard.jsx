@@ -2,24 +2,15 @@ import React from "react";
 
 const AuthorsCard = () => {
   return (
-    <div>
-      <div className="card bg-base-100 w-96 shadow-sm">
-        <figure>
-          <img
-            src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp"
-            alt="Shoes"
-          />
-        </figure>
-        <div className="card-body">
-          <h2 className="card-title">Card Title</h2>
-          <p>
-            A card component has a figure, a body part, and inside body there
-            are title and actions parts
-          </p>
+    <div className="bg-white text-black">
+      <h1 className="text-2xl font-bold mb-4">লেখকগণ</h1>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4">
+       
+          <h2 className="text-xl font-semibold mb-2">মুহাম্মদ জাফর ইকবাল</h2>
+          <p>মুহাম্মদ জাফর ইকবাল একজন প্রখ্যাত বাংলাদেশি লেখক, বিজ্ঞান কথাসাহিত্যিক এবং শিক্ষাবিদ। তিনি তার বৈজ্ঞানিক কল্পকাহিনীর জন্য বিশেষভাবে পরিচিত, যা তরুণ পাঠকদের মধ্যে ব্যাপক জনপ্রিয়। তার কাজগুলি সাধারণত বিজ্ঞান, প্রযুক্তি এবং সামাজিক বিষয়গুলির সাথে সম্পর্কিত, এবং তিনি তার গল্পগুলিতে শিক্ষামূলক উপাদানগুলি দক্ষতার সাথে একত্রিত করেন। ইকবালের বইগুলি বাংলাদেশের স্কুল পাঠ্যক্রমে অন্তর্ভুক্ত করা হয়েছে এবং তিনি তার অবদানের জন্য বিভিন্ন পুরস্কার লাভ করেছেন।</p>
         </div>
-      </div>
     </div>
   );
 };
 
-export default AuthorsCard;
+export default AuthorsCard; 

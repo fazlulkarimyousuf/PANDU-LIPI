@@ -1,93 +1,77 @@
 import { useState } from "react";
-import Lottie from "lottie-react";
-import LoginAnimation from "../../../public/Lotties/LoginAnimation.json";
+import Swal from "sweetalert2";
 
 const Login = () => {
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
+  const [user, setUser] = useState({
+    email: "",
+    password: "",
+  });
 
-  const handleLogin = (e) => {
+  const handleChange = (e) => {
+    setUser({
+      ...user,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setLoading(true);
-    setError("");
 
-    const email = e.target.email.value;
-    const password = e.target.password.value;
-
-    if (password.length < 6) {
-      setError("⚠ পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে");
-      setLoading(false);
+    if (!user.email || !user.password) {
+      Swal.fire({
+        icon: "error",
+        title: "Oops...",
+        text: "Please fill all fields!",
+      });
       return;
     }
 
-    // Your login logic (API / localStorage auth)
-    console.log(email, password);
+    // save user
+    localStorage.setItem("user", JSON.stringify(user));
 
-    setTimeout(() => {
-      setLoading(false);
-      alert("Login Successful 🎉");
-      // navigate("/dashboard") or home page redirect
-    }, 1000);
+    // ✅ SweetAlert Success Popup
+    Swal.fire({
+      title: "Login Successful 🎉",
+      text: "Welcome back!",
+      icon: "success",
+      confirmButtonText: "Continue",
+      confirmButtonColor: "#16a34a",
+    });
   };
 
+  const loginUser = () => {
+    console.log("login");
+    
+  }
+
   return (
-    <div className="hero bg-base-200 min-h-screen">
-      <div className="hero-content flex-col lg:flex-row-reverse">
-        <div className="text-center lg:text-left w-80">
-          <Lottie animationData={LoginAnimation} loop={true} />
-        </div>
+    <div className=" py-20 flex items-center justify-center bg-base-200">
+      <div className="card w-full max-w-sm shadow-2xl bg-base-100">
+        <form onSubmit={handleSubmit} className="card-body">
+          <h2 className="text-2xl font-bold text-center">Login</h2>
 
-        <div className="card w-full max-w-sm shadow-xl bg-base-100">
-          <form onSubmit={handleLogin} className="card-body space-y-1">
+          {/* Email */}
+          <input
+            type="email"
+            name="email"
+            placeholder="Email"
+            className="input input-bordered"
+            value={user.email}
+            onChange={handleChange}
+          />
 
-            <h2 className="text-xl font-bold text-center">PANDU-LIPI Login</h2>
+          {/* Password */}
+          <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            className="input input-bordered"
+            value={user.password}
+            onChange={handleChange}
+          />
 
-            {error && (
-              <p className="text-red-500 text-sm text-center">{error}</p>
-            )}
-
-            <label className="label">ইমেইল</label>
-            <input
-              type="email"
-              name="email"
-              className="input input-bordered"
-              required
-              placeholder="আপনার ইমেইল দিন"
-            />
-
-            <label className="label">পাসওয়ার্ড</label>
-            <div className="relative">
-              <input
-                type={showPassword ? "text" : "password"}
-                name="password"
-                className="input input-bordered w-full"
-                required
-                placeholder="পাসওয়ার্ড দিন"
-              />
-              <span
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-3 cursor-pointer text-sm text-gray-500"
-              >
-                {showPassword ? "Hide" : "Show"}
-              </span>
-            </div>
-
-            <button
-              disabled={loading}
-              className="btn btn-primary mt-4"
-            >
-              {loading ? "অপেক্ষা করুন..." : "লগইন"}
-            </button>
-
-            <p className="text-center text-sm mt-2">
-              নতুন একাউন্ট নেই?{" "}
-              <a href="/register" className="text-primary font-semibold">
-                রেজিস্টার করুন
-              </a>
-            </p>
-          </form>
-        </div>
+          <button onClick={loginUser} className="btn btn-primary mt-4">Login</button>
+        </form>
       </div>
     </div>
   );

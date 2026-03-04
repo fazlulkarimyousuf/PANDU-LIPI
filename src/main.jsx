@@ -5,13 +5,14 @@ import { createBrowserRouter, RouterProvider } from "react-router";
 import Root from "./Layout/Root/Root";
 import HomeShare from "./Share/HomeShare";
 import Login from "./Pages/Login/Login";
-
 import IslamicLittaresi from "./Pages/IslamicLittaresi/IslamicLittaresi";
 import Fiqah from "./Pages/fiqah/Fiqah";
 import AlHadis from "./Pages/alHadis/alHadis";
 import alQuarn from "./Pages/alQuarn/alQuarn";
 import AuthorsCard from "./Pages/Authors/AuthorsCard";
 import BookCard from "./Pages/BookCard/BookCard";
+import BuyNow from "./Pages/BuyNow/BuyNow";
+import Testimonial from "./Pages/Testimonial/Testimonial";
 
 const router = createBrowserRouter([
   {
@@ -50,10 +51,12 @@ const router = createBrowserRouter([
         path: "fiqah",
         Component: Fiqah,
       },
-      {},
-      {},
-      {},
-      {},
+      { path: "BuyNow",
+        Component: BuyNow,},
+      {
+        path: "testimonial",
+        Component: Testimonial,
+      },
     ],
   },
 ]);
