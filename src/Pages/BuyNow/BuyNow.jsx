@@ -5,6 +5,7 @@ const BuyNow = () => {
   const handlePayment = () => {
     Swal.fire({
       icon: "success",
+      
       title: "Order Confirmed",
       text: "আপনার অর্ডার সফলভাবে সম্পন্ন হয়েছে",
       confirmButtonText: "OK",
@@ -18,7 +19,7 @@ const BuyNow = () => {
       <div className="border rounded-lg p-4 shadow space-y-3">
         <p className="text-lg">📚 Selected Books</p>
         <p className="text-gray-500">
-          কার্টের বই এখানে দেখানো যাবে (future upgrade)
+          কার্টের বই এখানে দেখানো যাবে {}
         </p>
 
         <p className="font-semibold">💰 Total Price: ৳---</p>

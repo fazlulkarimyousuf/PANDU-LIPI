@@ -1,7 +1,7 @@
 import Home from "../Components/Home/Home";
 import Accordion from "../Pages/Accordion/Accordion";
 import BookCard from "../Pages/BookCard/BookCard";
-// import Testimonial from "../Pages/Testimonial/Testimonial";
+import YoutubeVedio from "../Pages/youtube/YoutubeVedio";
 
 const HomeShare = () => {
   return (
@@ -9,6 +9,7 @@ const HomeShare = () => {
       <Home></Home>
       <BookCard></BookCard>
       <Accordion></Accordion>
+      <YoutubeVedio></YoutubeVedio>
     </div>
   );
 };
